@@ -28,6 +28,38 @@ canvas#game{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:n
 .ch-dot{width:2px;height:2px;left:16px;top:16px;opacity:.65}
 #crosshair.ads{opacity:0}
 
+/* ---------- SCOPE RETICLE (Sniper ADS) ---------- */
+#scope-reticle{position:fixed;inset:0;pointer-events:none;user-select:none;
+  transition:opacity .12s}
+.scope-vignette{position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 32%,rgba(0,0,0,.92) 52%)}
+.scope-cross{position:absolute;background:rgba(0,0,0,.85)}
+.scope-cross-h{left:0;right:0;top:50%;height:1.5px;transform:translateY(-.75px)}
+.scope-cross-v{top:0;bottom:0;left:50%;width:1.5px;transform:translateX(-.75px)}
+/* mil-dots horizontal */
+.scope-mil{position:absolute;background:rgba(0,0,0,.7)}
+.scope-mil-h{width:8px;height:1.5px;top:50%;transform:translateY(-.75px)}
+.scope-mil-h1{left:calc(50% - 60px)}.scope-mil-h2{left:calc(50% - 120px)}
+.scope-mil-h3{left:calc(50% + 52px)}.scope-mil-h4{left:calc(50% + 112px)}
+/* mil-dots vertical */
+.scope-mil-v{height:8px;width:1.5px;left:50%;transform:translateX(-.75px)}
+.scope-mil-v1{top:calc(50% - 60px)}.scope-mil-v2{top:calc(50% - 120px)}
+.scope-mil-v3{top:calc(50% + 52px)}.scope-mil-v4{top:calc(50% + 112px)}
+.scope-dot{position:absolute;left:50%;top:50%;width:3px;height:3px;
+  background:var(--red);border-radius:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 4px var(--red)}
+
+/* ---------- SIGHT RETICLE (Red-dot / iron / bead ADS) ---------- */
+#sight-reticle{position:fixed;inset:0;pointer-events:none;user-select:none;
+  transition:opacity .12s}
+.sight-cross{position:absolute;background:rgba(233,238,233,.80);
+  box-shadow:0 0 2px rgba(0,0,0,.9)}
+.sight-cross-h{left:calc(50% - 16px);width:32px;top:50%;height:1.5px;transform:translateY(-.75px)}
+.sight-cross-v{top:calc(50% - 16px);height:32px;left:50%;width:1.5px;transform:translateX(-.75px)}
+.sight-dot{position:absolute;left:50%;top:50%;width:3px;height:3px;
+  background:var(--red);border-radius:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 4px var(--red)}
+
 #hitmarker{position:absolute;left:50%;top:50%;width:26px;height:26px;
   transform:translate(-50%,-50%) rotate(45deg) scale(.7);opacity:0}
 #hitmarker::before,#hitmarker::after{content:'';position:absolute;background:#fff;
@@ -79,7 +111,17 @@ canvas#game{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:n
 #toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);
   font-size:26px;letter-spacing:.3em;opacity:0;transition:opacity .25s}
 
-/* ---------- MENU ---------- */
+/* ---------- COUNTDOWN ---------- */
+#countdown{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;user-select:none;z-index:15}
+#countdown-num{font-family:'Share Tech Mono',monospace;font-size:180px;font-weight:700;
+  color:var(--amber);opacity:.85;text-shadow:0 0 60px rgba(255,182,74,.35);
+  animation:countPulse 1s ease-out}
+@keyframes countPulse{0%{transform:scale(1.6);opacity:0}
+  30%{opacity:.85;transform:scale(1)}
+  100%{opacity:.85;transform:scale(1)}}
+
+/* ---------- MENU / HOME SCREEN ---------- */
 #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
   z-index:20;background:#05070a}
 #menu.hidden{display:none}
@@ -89,14 +131,46 @@ canvas#game{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:n
    linear-gradient(160deg,#0d1114 0%,#070a0c 45%,#04060a 100%);}
 .menu-bg::after{content:'';position:absolute;inset:0;opacity:.16;
   background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 3px)}
-.menu-inner{position:relative;text-align:center;padding:0 24px}
+.menu-inner{position:relative;text-align:center;padding:0 24px;max-height:100vh;overflow-y:auto}
 .tag{font-size:12px;letter-spacing:.5em;opacity:.5;margin-bottom:18px}
 h1{font-size:78px;font-weight:700;letter-spacing:.06em;line-height:.9}
 h1 span{display:block;color:var(--amber);letter-spacing:.12em}
 .rule{width:190px;height:2px;background:linear-gradient(90deg,transparent,var(--amber),transparent);
   margin:20px auto}
 .sub{opacity:.62;letter-spacing:.22em;font-size:15px}
-#play-btn{margin-top:34px;pointer-events:auto;cursor:pointer;
+
+/* ---- Weapon Selection ---- */
+#weapon-select{margin:28px auto 0;width:100%;max-width:540px}
+.ws-label{font-size:12px;letter-spacing:.4em;opacity:.5;margin-bottom:12px}
+.ws-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ws-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  padding:14px 6px 10px;cursor:pointer;transition:all .15s ease-out;
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.ws-card:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
+.ws-card.selected{background:rgba(255,182,74,.10);border-color:var(--amber);
+  box-shadow:0 0 18px rgba(255,182,74,.12)}
+.ws-icon{height:36px;margin:0 auto 8px;position:relative}
+/* weapon silhouettes via CSS shapes */
+.ws-icon-m4{border-bottom:3px solid rgba(255,255,255,.55);width:70%;margin-left:auto;margin-right:auto;
+  position:relative;top:14px}
+.ws-icon-m4::before{content:'';position:absolute;left:10%;top:-6px;width:50%;height:3px;
+  background:rgba(255,255,255,.55)}
+.ws-icon-ak{border-bottom:3px solid rgba(255,255,255,.55);width:68%;margin-left:auto;margin-right:auto;
+  position:relative;top:14px;border-radius:0 0 30% 0}
+.ws-icon-ak::before{content:'';position:absolute;left:12%;top:-6px;width:45%;height:3px;
+  background:rgba(255,255,255,.55)}
+.ws-icon-sg{border-bottom:4px solid rgba(255,255,255,.55);width:55%;margin-left:auto;margin-right:auto;
+  position:relative;top:12px}
+.ws-icon-sg::before{content:'';position:absolute;left:0;top:-8px;width:80%;height:3px;
+  background:rgba(255,255,255,.55)}
+.ws-icon-sn{border-bottom:2px solid rgba(255,255,255,.55);width:80%;margin-left:auto;margin-right:auto;
+  position:relative;top:14px}
+.ws-icon-sn::before{content:'';position:absolute;left:30%;top:-10px;width:30%;height:10px;
+  border:2px solid rgba(255,255,255,.40);border-radius:40%}
+.ws-name{font-size:13px;letter-spacing:.2em;margin-bottom:3px}
+.ws-stat{font-family:'Share Tech Mono',monospace;font-size:10px;opacity:.5;letter-spacing:.08em}
+
+#play-btn{margin-top:28px;pointer-events:auto;cursor:pointer;
   font-family:inherit;font-size:20px;letter-spacing:.42em;font-weight:600;
   color:#0b0d0c;background:var(--amber);border:0;padding:15px 58px 15px 66px;
   clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);

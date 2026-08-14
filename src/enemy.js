@@ -267,5 +267,44 @@ export class Enemy {
     this.bodyWorld.set(p.x, p.y + 1.25, p.z);
   }
 
+  /* ---- Object-pool reset: reuse entity without reallocating geometry ---- */
+  reset(pos) {
+    this.o.position.copy(pos);
+    this.o.rotation.set(0, 0, 0);
+    this.o.visible = true;
+    this.hp = 100;
+    this.alive = true;
+    this.speed = 2.6 + Math.random() * 1.4;
+    this.state = 'advance';
+    this.stateT = 0;
+    this.fireCd = 2.2 + Math.random() * 2.0;
+    this.burst = 0;
+    this.walkT = Math.random() * 10;
+    this.deathT = 0;
+    this.deathDir = 0;
+    this.velY = 0;
+    this.strafeDir = Math.random() > 0.5 ? 1 : -1;
+    this.removeMe = false;
+    // reset visual state
+    this.parts.hips.position.y = 0.92;
+    this.parts.hips.rotation.set(0, 0, 0);
+    this.o.rotation.x = 0;
+    this.parts.armR.shoulder.rotation.set(0, 0, 0);
+    this.parts.armL.shoulder.rotation.set(0, 0, 0);
+    this.parts.legR.knee.rotation.x = 0;
+    this.muzzleFlash.intensity = 0;
+    this.flashPlane.material.opacity = 0;
+    this.flashT = 0;
+  }
+
+  /* ---- Hide for pool storage (keep in scene but invisible) ---- */
+  hide() {
+    this.o.visible = false;
+    this.alive = false;
+    this.removeMe = false;
+    this.muzzleFlash.intensity = 0;
+    this.flashPlane.material.opacity = 0;
+  }
+
   dispose(scene) { scene.remove(this.o); }
 }
