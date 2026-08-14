@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OPERATION BLACKRIDGE — Browser FPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" class="hidden">
+    <div id="crosshair">
+      <span class="ch ch-t"></span>
+      <span class="ch ch-b"></span>
+      <span class="ch ch-l"></span>
+      <span class="ch ch-r"></span>
+      <span class="ch ch-dot"></span>
+    </div>
+    <div id="hitmarker"></div>
+
+    <div id="hud-bl">
+      <div class="stat-block">
+        <div class="stat-label">HEALTH</div>
+        <div class="bar"><div id="health-fill" class="bar-fill"></div></div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">STAMINA</div>
+        <div class="bar thin"><div id="stamina-fill" class="bar-fill stam"></div></div>
+      </div>
+    </div>
+
+    <div id="hud-br">
+      <div id="weapon-name">M4A1 &middot; CARBINE</div>
+      <div id="ammo">
+        <span id="mag">30</span><span id="ammo-sep">/</span><span id="reserve">240</span>
+      </div>
+      <div id="firemode">AUTO</div>
+      <div id="reload-hint" class="hidden">PRESS <b>R</b> TO RELOAD</div>
+    </div>
+
+    <div id="hud-tl">
+      <div id="score-line"><span class="k">SCORE</span> <span id="score">0</span></div>
+      <div id="streak-line"><span class="k">HITS</span> <span id="hits">0</span> <span class="k">ACC</span> <span id="acc">0%</span></div>
+    </div>
+
+    <div id="killfeed"></div>
+    <div id="damage-vignette"></div>
+    <div id="toast"></div>
+  </div>
+
+  <!-- ===== MENU ===== -->
+  <div id="menu">
+    <div class="menu-bg"></div>
+    <div class="menu-inner">
+      <div class="tag">TACTICAL RESPONSE // BROWSER BUILD</div>
+      <h1>OPERATION<span>BLACKRIDGE</span></h1>
+      <div class="rule"></div>
+      <p class="sub">Live-fire range. Alpine bunker complex. Weapons free.</p>
+      <button id="play-btn">DEPLOY</button>
+      <div class="controls">
+        <div><kbd>W A S D</kbd> Move</div>
+        <div><kbd>SHIFT</kbd> Sprint</div>
+        <div><kbd>SPACE</kbd> Jump</div>
+        <div><kbd>CTRL</kbd> Crouch</div>
+        <div><kbd>MOUSE 1</kbd> Fire</div>
+        <div><kbd>MOUSE 2</kbd> Aim</div>
+        <div><kbd>R</kbd> Reload</div>
+        <div><kbd>V</kbd> Fire mode</div>
+        <div><kbd>ESC</kbd> Pause</div>
+      </div>
+      <div class="foot">Desktop only &middot; mouse + keyboard required</div>
+    </div>
+  </div>
+
+  <div id="loading"><div class="ld-inner"><div class="ld-bar"><i></i></div><span>LOADING THEATRE…</span></div></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
