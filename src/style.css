@@ -1,0 +1,122 @@
+:root{
+  --amber:#ffb64a;
+  --green:#9dff7a;
+  --red:#ff4a3d;
+  --ink:#0b0d0c;
+  --paper:#e9eee9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#05070a;color:var(--paper);
+  font-family:'Barlow Condensed',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas#game{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:none}
+.hidden{display:none !important}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;user-select:none;
+  text-shadow:0 1px 3px rgba(0,0,0,.85)}
+
+#crosshair{position:absolute;left:50%;top:50%;width:34px;height:34px;
+  transform:translate(-50%,-50%);transition:opacity .12s}
+#crosshair .ch{position:absolute;background:rgba(233,238,233,.92);
+  box-shadow:0 0 3px rgba(0,0,0,.9);transition:all .07s ease-out}
+.ch-t,.ch-b{width:2px;height:8px;left:16px}
+.ch-l,.ch-r{height:2px;width:8px;top:16px}
+.ch-t{top:calc(0px - var(--spread,0px))}
+.ch-b{bottom:calc(0px - var(--spread,0px))}
+.ch-l{left:calc(0px - var(--spread,0px))}
+.ch-r{right:calc(0px - var(--spread,0px))}
+.ch-dot{width:2px;height:2px;left:16px;top:16px;opacity:.65}
+#crosshair.ads{opacity:0}
+
+#hitmarker{position:absolute;left:50%;top:50%;width:26px;height:26px;
+  transform:translate(-50%,-50%) rotate(45deg) scale(.7);opacity:0}
+#hitmarker::before,#hitmarker::after{content:'';position:absolute;background:#fff;
+  box-shadow:0 0 4px rgba(0,0,0,.9)}
+#hitmarker::before{left:12px;top:0;width:2px;height:26px}
+#hitmarker::after{top:12px;left:0;height:2px;width:26px}
+#hitmarker.show{animation:hm .22s ease-out}
+#hitmarker.kill::before,#hitmarker.kill::after{background:var(--red)}
+@keyframes hm{0%{opacity:1;transform:translate(-50%,-50%) rotate(45deg) scale(.55)}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(45deg) scale(1.15)}}
+
+#hud-bl{position:absolute;left:34px;bottom:30px;width:270px}
+.stat-block{margin-bottom:10px}
+.stat-label{font-size:12px;letter-spacing:.28em;opacity:.66;margin-bottom:4px}
+.bar{height:7px;background:rgba(255,255,255,.09);border-left:2px solid rgba(255,255,255,.5);
+  overflow:hidden}
+.bar.thin{height:4px}
+.bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#dfe7df,#9aa89a);
+  transition:width .18s ease-out}
+.bar-fill.low{background:linear-gradient(90deg,var(--red),#8c1c14)}
+.bar-fill.stam{background:linear-gradient(90deg,var(--amber),#8a5c15)}
+
+#hud-br{position:absolute;right:36px;bottom:26px;text-align:right}
+#weapon-name{font-size:14px;letter-spacing:.3em;opacity:.72}
+#ammo{font-family:'Share Tech Mono',monospace;line-height:.95;margin-top:2px}
+#mag{font-size:64px;letter-spacing:-.02em}
+#ammo-sep{font-size:30px;opacity:.35;margin:0 6px}
+#reserve{font-size:30px;opacity:.6}
+#ammo.empty #mag{color:var(--red)}
+#firemode{font-size:13px;letter-spacing:.32em;opacity:.6;margin-top:-2px}
+#reload-hint{margin-top:6px;font-size:13px;letter-spacing:.24em;color:var(--amber);
+  animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+#hud-tl{position:absolute;left:34px;top:28px;font-size:15px;letter-spacing:.18em}
+#hud-tl .k{opacity:.5;font-size:12px;letter-spacing:.3em;margin-right:4px}
+#score{font-family:'Share Tech Mono',monospace;font-size:22px;color:var(--amber)}
+#streak-line{margin-top:2px;opacity:.85;font-family:'Share Tech Mono',monospace;font-size:14px}
+
+#killfeed{position:absolute;right:34px;top:28px;text-align:right;font-size:14px;
+  letter-spacing:.14em}
+#killfeed div{margin-bottom:4px;padding:2px 8px;background:rgba(0,0,0,.35);
+  border-right:2px solid var(--red);animation:kf .3s ease-out}
+@keyframes kf{from{opacity:0;transform:translateX(16px)}}
+
+#damage-vignette{position:absolute;inset:0;opacity:0;transition:opacity .35s;
+  background:radial-gradient(ellipse at center,transparent 42%,rgba(150,10,0,.75) 100%)}
+
+#toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);
+  font-size:26px;letter-spacing:.3em;opacity:0;transition:opacity .25s}
+
+/* ---------- MENU ---------- */
+#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  z-index:20;background:#05070a}
+#menu.hidden{display:none}
+.menu-bg{position:absolute;inset:0;
+  background:
+   radial-gradient(ellipse at 66% 22%,rgba(255,182,74,.20),transparent 55%),
+   linear-gradient(160deg,#0d1114 0%,#070a0c 45%,#04060a 100%);}
+.menu-bg::after{content:'';position:absolute;inset:0;opacity:.16;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 3px)}
+.menu-inner{position:relative;text-align:center;padding:0 24px}
+.tag{font-size:12px;letter-spacing:.5em;opacity:.5;margin-bottom:18px}
+h1{font-size:78px;font-weight:700;letter-spacing:.06em;line-height:.9}
+h1 span{display:block;color:var(--amber);letter-spacing:.12em}
+.rule{width:190px;height:2px;background:linear-gradient(90deg,transparent,var(--amber),transparent);
+  margin:20px auto}
+.sub{opacity:.62;letter-spacing:.22em;font-size:15px}
+#play-btn{margin-top:34px;pointer-events:auto;cursor:pointer;
+  font-family:inherit;font-size:20px;letter-spacing:.42em;font-weight:600;
+  color:#0b0d0c;background:var(--amber);border:0;padding:15px 58px 15px 66px;
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
+  transition:transform .12s, box-shadow .12s, filter .12s}
+#play-btn:hover{filter:brightness(1.12);transform:translateY(-2px);
+  box-shadow:0 12px 34px rgba(255,182,74,.28)}
+.controls{margin:38px auto 0;display:grid;grid-template-columns:repeat(3,auto);
+  gap:9px 34px;font-size:14px;opacity:.7;letter-spacing:.1em;width:max-content}
+.controls kbd{font-family:'Share Tech Mono',monospace;font-size:12px;
+  border:1px solid rgba(255,255,255,.25);padding:2px 7px;margin-right:8px;opacity:.9}
+.foot{margin-top:34px;font-size:12px;letter-spacing:.3em;opacity:.32}
+
+#loading{position:fixed;inset:0;z-index:30;background:#05070a;display:flex;
+  align-items:center;justify-content:center}
+#loading.hidden{display:none}
+.ld-inner{text-align:center;letter-spacing:.4em;font-size:13px;opacity:.7}
+.ld-bar{width:240px;height:3px;background:rgba(255,255,255,.12);margin:0 auto 14px;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:40%;background:var(--amber);
+  animation:ld 1.1s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+
+/* pause overlay reuses menu but dimmed */
+#menu.paused .menu-bg{background:rgba(4,6,9,.82)}
