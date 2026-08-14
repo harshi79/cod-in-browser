@@ -22,6 +22,29 @@
     </div>
     <div id="hitmarker"></div>
 
+    <!-- Scope reticle overlay (replaces crosshair during ADS) -->
+    <div id="scope-reticle" class="hidden">
+      <div class="scope-vignette"></div>
+      <div class="scope-cross scope-cross-h"></div>
+      <div class="scope-cross scope-cross-v"></div>
+      <div class="scope-mil scope-mil-h scope-mil-h1"></div>
+      <div class="scope-mil scope-mil-h scope-mil-h2"></div>
+      <div class="scope-mil scope-mil-h scope-mil-h3"></div>
+      <div class="scope-mil scope-mil-h scope-mil-h4"></div>
+      <div class="scope-mil scope-mil-v scope-mil-v1"></div>
+      <div class="scope-mil scope-mil-v scope-mil-v2"></div>
+      <div class="scope-mil scope-mil-v scope-mil-v3"></div>
+      <div class="scope-mil scope-mil-v scope-mil-v4"></div>
+      <div class="scope-dot"></div>
+    </div>
+
+    <!-- Red-dot / iron-sight reticle (non-scope ADS) -->
+    <div id="sight-reticle" class="hidden">
+      <div class="sight-cross sight-cross-h"></div>
+      <div class="sight-cross sight-cross-v"></div>
+      <div class="sight-dot"></div>
+    </div>
+
     <div id="hud-bl">
       <div class="stat-block">
         <div class="stat-label">HEALTH</div>
@@ -52,7 +75,12 @@
     <div id="toast"></div>
   </div>
 
-  <!-- ===== MENU ===== -->
+  <!-- ===== COUNTDOWN ===== -->
+  <div id="countdown" class="hidden">
+    <div id="countdown-num">3</div>
+  </div>
+
+  <!-- ===== MENU / HOME SCREEN ===== -->
   <div id="menu">
     <div class="menu-bg"></div>
     <div class="menu-inner">
@@ -60,6 +88,34 @@
       <h1>OPERATION<span>BLACKRIDGE</span></h1>
       <div class="rule"></div>
       <p class="sub">Live-fire range. Alpine bunker complex. Weapons free.</p>
+
+      <!-- Weapon Selection -->
+      <div id="weapon-select">
+        <div class="ws-label">SELECT LOADOUT</div>
+        <div class="ws-grid">
+          <div class="ws-card selected" data-weapon="m4">
+            <div class="ws-icon ws-icon-m4"></div>
+            <div class="ws-name">M4A1 CARBINE</div>
+            <div class="ws-stat">750 RPM &middot; 30+1 &middot; AUTO</div>
+          </div>
+          <div class="ws-card" data-weapon="ak47">
+            <div class="ws-icon ws-icon-ak"></div>
+            <div class="ws-name">AK-47</div>
+            <div class="ws-stat">600 RPM &middot; 30+1 &middot; AUTO</div>
+          </div>
+          <div class="ws-card" data-weapon="shotgun">
+            <div class="ws-icon ws-icon-sg"></div>
+            <div class="ws-name">M870 BREACHER</div>
+            <div class="ws-stat">80 RPM &middot; 8 SHELLS &middot; PUMP</div>
+          </div>
+          <div class="ws-card" data-weapon="sniper">
+            <div class="ws-icon ws-icon-sn"></div>
+            <div class="ws-name">M24 SWS</div>
+            <div class="ws-stat">40 RPM &middot; 5+1 &middot; BOLT</div>
+          </div>
+        </div>
+      </div>
+
       <button id="play-btn">DEPLOY</button>
       <div class="controls">
         <div><kbd>W A S D</kbd> Move</div>
